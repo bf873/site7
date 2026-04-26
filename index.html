@@ -1,0 +1,3110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[YOUR BRAND NAME] — Concert Photography</title>
+  <meta name="description" content="[YOUR BRAND NAME] — High-end concert & music photography. Capturing moments that define careers." />
+
+  <!-- =============================================
+       FONTS — CDN justified for premium aesthetics
+       ============================================= -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       CSS VARIABLES & RESET
+       ============================================= */
+    :root {
+      --black:       #050505;
+      --black-soft:  #0d0d0d;
+      --black-mid:   #141414;
+      --black-card:  #1a1a1a;
+      --white:       #f5f5f0;
+      --white-dim:   #a0a09a;
+      --accent:      #D4FF00;       /* Electric lime */
+      --accent-dim:  #b8dc00;
+      --accent-glow: rgba(212,255,0,0.18);
+      --red:         #FF3131;
+      --red-dim:     rgba(255,49,49,0.15);
+      --border:      rgba(245,245,240,0.08);
+      --border-accent: rgba(212,255,0,0.35);
+
+      --font-display:  'Bebas Neue', sans-serif;
+      --font-heading:  'Syne', sans-serif;
+      --font-body:     'Syne', sans-serif;
+      --font-mono:     'Space Mono', monospace;
+      --font-serif:    'Cormorant Garamond', serif;
+
+      --ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-inout: cubic-bezier(0.76, 0, 0.24, 1);
+
+      --max-width: 1280px;
+      --section-pad: clamp(80px, 10vw, 140px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-weight: 400;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: none; border: none; background: none; font: inherit; }
+
+    /* =============================================
+       CUSTOM CURSOR
+       ============================================= */
+    #cursor-dot, #cursor-ring {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      border-radius: 50%;
+      transition: opacity 0.3s;
+    }
+    #cursor-dot {
+      width: 6px; height: 6px;
+      background: var(--accent);
+      transform: translate(-50%, -50%);
+      top: 0; left: 0;
+    }
+    #cursor-ring {
+      width: 32px; height: 32px;
+      border: 1px solid rgba(212,255,0,0.5);
+      transform: translate(-50%, -50%);
+      top: 0; left: 0;
+      transition: width 0.25s var(--ease-out), height 0.25s var(--ease-out), border-color 0.25s;
+    }
+    #cursor-ring.hovered {
+      width: 56px; height: 56px;
+      border-color: var(--accent);
+    }
+
+    /* =============================================
+       UTILITY CLASSES
+       ============================================= */
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 60px);
+    }
+
+    .label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .label::before {
+      content: '';
+      display: inline-block;
+      width: 24px; height: 1px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.85s var(--ease-out), transform 0.85s var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.22s; }
+    .reveal-delay-3 { transition-delay: 0.36s; }
+    .reveal-delay-4 { transition-delay: 0.5s; }
+
+    /* Divider */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Accent line decoration */
+    .accent-line {
+      display: block;
+      width: 48px; height: 2px;
+      background: var(--accent);
+      margin-bottom: 24px;
+    }
+
+    /* =============================================
+       BUTTONS
+       ============================================= */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--accent);
+      color: var(--black);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 18px 36px;
+      border-radius: 0;
+      position: relative;
+      overflow: hidden;
+      transition: color 0.35s var(--ease-out), transform 0.2s;
+      z-index: 0;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--black);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.45s var(--ease-inout);
+      z-index: -1;
+    }
+    .btn-primary:hover { color: var(--accent); transform: translateY(-2px); }
+    .btn-primary:hover::before { transform: scaleX(1); transform-origin: left; }
+
+    .btn-primary .arrow {
+      display: inline-block;
+      transition: transform 0.3s var(--ease-out);
+    }
+    .btn-primary:hover .arrow { transform: translateX(6px); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: transparent;
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 17px 35px;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      transition: color 0.35s var(--ease-out), border-color 0.35s;
+    }
+    .btn-outline::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.45s var(--ease-inout);
+      z-index: -1;
+    }
+    .btn-outline:hover { color: var(--black); border-color: var(--accent); }
+    .btn-outline:hover::before { transform: scaleX(1); transform-origin: left; }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--white-dim);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 8px 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.25s, border-color 0.25s;
+    }
+    .btn-ghost:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* =============================================
+       STICKY NAV
+       ============================================= */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 20px clamp(20px, 4vw, 60px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.4s, padding 0.4s, backdrop-filter 0.4s;
+    }
+    #nav.scrolled {
+      background: rgba(5,5,5,0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding-top: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2.5vw, 26px);
+      letter-spacing: 0.06em;
+      color: var(--white);
+    }
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--white-dim);
+      transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-cta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--black);
+      background: var(--accent);
+      padding: 10px 22px;
+      transition: opacity 0.25s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+    }
+
+    /* =============================================
+       FLOATING CTA BUTTON
+       ============================================= */
+    #floating-cta {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 900;
+      opacity: 0;
+      transform: translateY(20px) scale(0.9);
+      transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+      pointer-events: none;
+    }
+    #floating-cta.visible {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+    .float-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent);
+      color: var(--black);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 14px 24px;
+      box-shadow: 0 8px 40px rgba(212,255,0,0.35);
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+    .float-btn:hover {
+      box-shadow: 0 12px 50px rgba(212,255,0,0.5);
+      transform: translateY(-2px);
+    }
+    .float-btn .ig-icon { width: 16px; height: 16px; flex-shrink: 0; }
+
+    /* =============================================
+       SECTION: HERO
+       ============================================= */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      /* ── IMAGE PLACEHOLDER: Replace with your hero concert photo ── */
+      background:
+        linear-gradient(to bottom, rgba(5,5,5,0) 30%, rgba(5,5,5,0.92) 100%),
+        linear-gradient(135deg, #0a0a0a 0%, #1a0f00 40%, #0d0d0d 70%, #000814 100%);
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.05);
+      transition: transform 8s ease;
+    }
+    .hero-bg.loaded { transform: scale(1); }
+
+    /* Grain overlay */
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    /* Accent light streak */
+    .hero-streak {
+      position: absolute;
+      top: 0; right: 15%;
+      width: 1px;
+      height: 40%;
+      background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+      opacity: 0.4;
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 clamp(20px, 4vw, 60px) clamp(60px, 8vw, 100px);
+      max-width: var(--max-width);
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px; height: 1px;
+      background: var(--accent);
+    }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(72px, 13vw, 200px);
+      line-height: 0.88;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      margin-bottom: 32px;
+    }
+    .hero-headline .outline {
+      -webkit-text-stroke: 1px var(--white);
+      color: transparent;
+    }
+    .hero-headline .accent { color: var(--accent); }
+
+    .hero-sub {
+      font-family: var(--font-serif);
+      font-size: clamp(16px, 2vw, 22px);
+      font-style: italic;
+      color: var(--white-dim);
+      max-width: 480px;
+      line-height: 1.6;
+      margin-bottom: 48px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      right: clamp(20px, 4vw, 60px);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--white-dim);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+    }
+    .hero-scroll-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0%   { transform: scaleY(0); transform-origin: top; opacity: 1; }
+      50%  { transform: scaleY(1); transform-origin: top; opacity: 1; }
+      100% { transform: scaleY(1); transform-origin: bottom; opacity: 0; }
+    }
+
+    /* =============================================
+       SECTION: CREDIBILITY STRIP
+       ============================================= */
+    #credibility {
+      background: var(--accent);
+      padding: 18px 0;
+      overflow: hidden;
+    }
+
+    .ticker-wrapper {
+      display: flex;
+      gap: 0;
+      white-space: nowrap;
+    }
+    .ticker-track {
+      display: flex;
+      gap: 48px;
+      animation: ticker 22s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .ticker-item {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--black);
+      display: flex;
+      align-items: center;
+      gap: 48px;
+    }
+    .ticker-item::after {
+      content: '✦';
+      font-size: 10px;
+    }
+
+    /* =============================================
+       SECTION: STATS
+       ============================================= */
+    #stats {
+      padding: var(--section-pad) 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .stat-item {
+      padding: 40px;
+      border-right: 1px solid var(--border);
+      text-align: center;
+    }
+    .stat-item:last-child { border-right: none; }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 6vw, 80px);
+      color: var(--accent);
+      line-height: 1;
+      display: block;
+      margin-bottom: 12px;
+    }
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--white-dim);
+    }
+
+    @media (max-width: 768px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-item { border-bottom: 1px solid var(--border); }
+      .stat-item:nth-child(2), .stat-item:nth-child(4) { border-right: none; }
+    }
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .stat-item { border-right: none; }
+    }
+
+    /* =============================================
+       WORKED WITH — Logo strip
+       ============================================= */
+    #worked-with {
+      padding: 60px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .worked-with-inner {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .worked-with-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--white-dim);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .logo-strip {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    /* ── LOGO PLACEHOLDERS: Replace with actual brand/venue/artist logos ── */
+    .logo-placeholder {
+      height: 28px;
+      width: clamp(70px, 8vw, 100px);
+      background: var(--white-dim);
+      opacity: 0.2;
+      border-radius: 2px;
+      transition: opacity 0.25s;
+    }
+    .logo-placeholder:hover { opacity: 0.45; }
+
+    /* =============================================
+       SECTION: ABOUT
+       ============================================= */
+    #about {
+      padding: var(--section-pad) 0;
+      overflow: hidden;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 6vw, 100px);
+      align-items: center;
+    }
+
+    .about-image-wrap {
+      position: relative;
+    }
+    /* ── IMAGE PLACEHOLDER: Replace with your portrait/action shot ── */
+    .about-img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: linear-gradient(160deg, #1a1a00 0%, #0a0a0a 60%, #001a1a 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .about-img::before {
+      content: '[IMAGE PLACEHOLDER — Portrait / Action Shot]';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.15);
+      text-align: center;
+      padding: 20px;
+    }
+    .about-img::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 40%;
+      background: linear-gradient(to top, var(--black), transparent);
+    }
+
+    .about-accent-box {
+      position: absolute;
+      top: -16px; right: -16px;
+      width: 80px; height: 80px;
+      border: 2px solid var(--accent);
+      z-index: -1;
+    }
+
+    .about-content { max-width: 560px; }
+
+    .about-headline {
+      font-family: var(--font-display);
+      font-size: clamp(42px, 6vw, 80px);
+      line-height: 0.92;
+      margin: 20px 0 32px;
+    }
+
+    .about-body {
+      font-size: clamp(15px, 1.4vw, 17px);
+      line-height: 1.75;
+      color: var(--white-dim);
+      margin-bottom: 20px;
+    }
+    .about-body strong { color: var(--white); font-weight: 600; }
+
+    .about-signature {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 28px;
+      color: var(--accent);
+      margin-top: 36px;
+    }
+
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .about-image-wrap { order: -1; }
+    }
+
+    /* =============================================
+       SECTION: SIGNATURE STYLE
+       ============================================= */
+    #style {
+      padding: var(--section-pad) 0;
+      background: var(--black-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .style-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 6vw, 100px);
+      align-items: start;
+    }
+
+    .style-headline {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 7vw, 100px);
+      line-height: 0.9;
+      margin: 20px 0 36px;
+    }
+    .style-headline .outline {
+      -webkit-text-stroke: 1px var(--accent);
+      color: transparent;
+    }
+
+    .style-pillars { display: flex; flex-direction: column; gap: 28px; }
+    .style-pillar {
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 20px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .style-pillar:hover {
+      border-color: var(--border-accent);
+      background: rgba(212,255,0,0.03);
+    }
+    .pillar-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      padding-top: 3px;
+    }
+    .pillar-title {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .pillar-desc {
+      font-size: 14px;
+      color: var(--white-dim);
+      line-height: 1.65;
+    }
+
+    @media (max-width: 768px) {
+      .style-grid { grid-template-columns: 1fr; }
+    }
+
+    /* =============================================
+       CALLOUT BANNER 1
+       ============================================= */
+    .callout-banner {
+      padding: 60px 0;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .callout-text {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 4vw, 52px);
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      margin-bottom: 32px;
+    }
+    .callout-text .accent { color: var(--accent); }
+
+    /* =============================================
+       SECTION: SERVICES
+       ============================================= */
+    #services {
+      padding: var(--section-pad) 0;
+    }
+
+    .services-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 64px;
+      gap: 40px;
+    }
+    .services-headline {
+      font-family: var(--font-display);
+      font-size: clamp(42px, 6vw, 80px);
+      line-height: 0.92;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .service-card {
+      background: var(--black);
+      padding: 48px 36px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform 0.4s var(--ease-out);
+    }
+    .service-card:hover { background: var(--black-card); }
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.18em;
+      margin-bottom: 36px;
+    }
+    .service-icon {
+      font-size: 28px;
+      margin-bottom: 20px;
+      filter: grayscale(1) brightness(2);
+    }
+    .service-title {
+      font-family: var(--font-heading);
+      font-size: clamp(20px, 2vw, 26px);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+    .service-desc {
+      font-size: 14px;
+      color: var(--white-dim);
+      line-height: 1.7;
+    }
+    .service-arrow {
+      display: inline-block;
+      margin-top: 28px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    .service-card:hover .service-arrow { opacity: 1; transform: none; }
+
+    @media (max-width: 900px) {
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .services-header { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 560px) {
+      .services-grid { grid-template-columns: 1fr; }
+    }
+
+    /* =============================================
+       SECTION: WHY CHOOSE ME
+       ============================================= */
+    #why {
+      padding: var(--section-pad) 0;
+      background: var(--black-soft);
+      border-top: 1px solid var(--border);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 6vw, 100px);
+      align-items: start;
+    }
+
+    .why-headline {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 6vw, 88px);
+      line-height: 0.9;
+      margin: 20px 0 40px;
+    }
+
+    .why-big-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(22px, 2.5vw, 30px);
+      color: var(--white);
+      line-height: 1.5;
+      border-left: 2px solid var(--accent);
+      padding-left: 32px;
+      margin-bottom: 40px;
+    }
+
+    .why-list { display: flex; flex-direction: column; gap: 0; }
+    .why-item {
+      display: flex;
+      gap: 24px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: flex-start;
+    }
+    .why-check {
+      width: 24px; height: 24px;
+      background: var(--accent-glow);
+      border: 1px solid var(--accent);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .why-check svg { width: 12px; height: 12px; stroke: var(--accent); }
+    .why-item-title {
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .why-item-desc {
+      font-size: 14px;
+      color: var(--white-dim);
+      line-height: 1.65;
+    }
+
+    @media (max-width: 768px) {
+      .why-grid { grid-template-columns: 1fr; }
+    }
+
+    /* =============================================
+       SECTION: FEATURED MOMENTS (Image Grid)
+       ============================================= */
+    #moments {
+      padding: var(--section-pad) 0;
+      overflow: hidden;
+    }
+
+    .moments-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 48px;
+      gap: 24px;
+    }
+    .moments-headline {
+      font-family: var(--font-display);
+      font-size: clamp(42px, 6vw, 80px);
+      line-height: 0.92;
+    }
+
+    .moments-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: auto;
+      gap: 10px;
+    }
+
+    /* ── IMAGE PLACEHOLDERS: Replace backgrounds with your concert shots ── */
+    .moment-img {
+      position: relative;
+      overflow: hidden;
+      cursor: none;
+    }
+    .moment-img::before {
+      content: '[IMAGE PLACEHOLDER]';
+      position: absolute;
+      bottom: 14px; left: 14px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.2);
+      z-index: 2;
+    }
+    .moment-img .img-inner {
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.7s var(--ease-out);
+    }
+    .moment-img:hover .img-inner { transform: scale(1.05); }
+
+    /* Gradient overlays per card */
+    .moment-img .img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(5,5,5,0.5) 0%, transparent 60%);
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .moment-img:hover .img-overlay { opacity: 1; }
+
+    /* Grid layout */
+    .moment-1 { grid-column: span 7; grid-row: span 2; aspect-ratio: unset; }
+    .moment-1 .img-inner {
+      height: 500px;
+      background: linear-gradient(135deg, #1a0f00 0%, #0a0510 100%);
+    }
+    .moment-2 { grid-column: span 5; }
+    .moment-2 .img-inner {
+      height: 240px;
+      background: linear-gradient(135deg, #00100a 0%, #0a0a0a 100%);
+    }
+    .moment-3 { grid-column: span 5; }
+    .moment-3 .img-inner {
+      height: 250px;
+      background: linear-gradient(135deg, #0a0010 0%, #100a00 100%);
+    }
+    .moment-4 { grid-column: span 4; }
+    .moment-4 .img-inner {
+      height: 300px;
+      background: linear-gradient(135deg, #001010 0%, #0a0a1a 100%);
+    }
+    .moment-5 { grid-column: span 4; }
+    .moment-5 .img-inner {
+      height: 300px;
+      background: linear-gradient(135deg, #100500 0%, #0a0a0a 100%);
+    }
+    .moment-6 { grid-column: span 4; }
+    .moment-6 .img-inner {
+      height: 300px;
+      background: linear-gradient(135deg, #0a1000 0%, #100010 100%);
+    }
+
+    .moments-cta {
+      text-align: center;
+      margin-top: 56px;
+    }
+    .moments-cta p {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 18px;
+      color: var(--white-dim);
+      margin-bottom: 28px;
+    }
+
+    @media (max-width: 768px) {
+      .moments-grid { grid-template-columns: 1fr 1fr; }
+      .moment-1, .moment-2, .moment-3, .moment-4, .moment-5, .moment-6 { grid-column: span 1; }
+      .moment-1 .img-inner, .moment-2 .img-inner, .moment-3 .img-inner,
+      .moment-4 .img-inner, .moment-5 .img-inner, .moment-6 .img-inner { height: 220px; }
+      .moments-header { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* =============================================
+       CALLOUT BANNER 2
+       ============================================= */
+    .callout-dark {
+      background: var(--black-mid);
+      padding: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .callout-dark-text {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 52px);
+      line-height: 1;
+    }
+    .callout-dark-text .accent { color: var(--accent); }
+
+    /* =============================================
+       SECTION: TESTIMONIALS
+       ============================================= */
+    #testimonials {
+      padding: var(--section-pad) 0;
+      background: var(--black-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .testimonials-headline {
+      font-family: var(--font-display);
+      font-size: clamp(42px, 6vw, 80px);
+      margin-bottom: 56px;
+      line-height: 0.92;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .testimonial-card {
+      background: var(--black-soft);
+      padding: 40px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      transition: background 0.3s;
+    }
+    .testimonial-card:hover { background: var(--black-card); }
+
+    .testimonial-stars {
+      display: flex;
+      gap: 4px;
+      color: var(--accent);
+      font-size: 14px;
+    }
+
+    .testimonial-text {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(16px, 1.5vw, 20px);
+      color: var(--white);
+      line-height: 1.6;
+      flex: 1;
+    }
+    /* ── PLACEHOLDER: Replace with actual testimonials ── */
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .testimonial-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--black-mid);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      /* ── PLACEHOLDER: Replace with actual avatar image ── */
+    }
+    .testimonial-name {
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .testimonial-role {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white-dim);
+      margin-top: 3px;
+    }
+
+    @media (max-width: 900px) {
+      .testimonials-grid { grid-template-columns: 1fr; }
+    }
+
+    /* =============================================
+       SECTION: BEHIND THE SCENES
+       ============================================= */
+    #bts {
+      padding: var(--section-pad) 0;
+    }
+
+    .bts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 6vw, 100px);
+      align-items: center;
+    }
+
+    .bts-steps { display: flex; flex-direction: column; gap: 0; }
+    .bts-step {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 24px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: flex-start;
+    }
+    .bts-step:first-child { padding-top: 0; }
+    .bts-step-num {
+      font-family: var(--font-display);
+      font-size: 36px;
+      color: var(--accent);
+      opacity: 0.4;
+      line-height: 1;
+    }
+    .bts-step-title {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .bts-step-desc {
+      font-size: 14px;
+      color: var(--white-dim);
+      line-height: 1.7;
+    }
+
+    .bts-image-col { position: relative; }
+    /* ── IMAGE PLACEHOLDER: Replace with BTS / gear shot ── */
+    .bts-img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: linear-gradient(160deg, #0a0500 0%, #050a00 100%);
+      position: relative;
+    }
+    .bts-img::before {
+      content: '[IMAGE PLACEHOLDER — Behind the Scenes]';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: rgba(255,255,255,0.12);
+      text-align: center;
+      padding: 20px;
+    }
+    .bts-badge {
+      position: absolute;
+      bottom: -20px; right: -20px;
+      background: var(--accent);
+      color: var(--black);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 16px 20px;
+    }
+
+    @media (max-width: 768px) {
+      .bts-grid { grid-template-columns: 1fr; }
+      .bts-badge { right: 0; }
+    }
+
+    /* =============================================
+       SECTION: ARTIST/CLIENT FOCUS
+       ============================================= */
+    #artist-focus {
+      padding: var(--section-pad) 0;
+      background: var(--black-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .focus-inner {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .focus-headline {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 8vw, 110px);
+      line-height: 0.9;
+      margin: 20px 0 32px;
+    }
+    .focus-headline .outline {
+      -webkit-text-stroke: 1px var(--white);
+      color: transparent;
+    }
+    .focus-body {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(18px, 2vw, 24px);
+      color: var(--white-dim);
+      line-height: 1.65;
+      margin-bottom: 48px;
+    }
+
+    .focus-tags {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--white-dim);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      transition: color 0.25s, border-color 0.25s;
+    }
+    .tag:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* =============================================
+       SECTION: TIMELINE / EXPERIENCE
+       ============================================= */
+    #experience {
+      padding: var(--section-pad) 0;
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 40px auto 0;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .timeline-item {
+      padding: 0 0 48px 48px;
+      position: relative;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -4px; top: 6px;
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+    .timeline-year {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .timeline-title {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .timeline-desc {
+      font-size: 14px;
+      color: var(--white-dim);
+      line-height: 1.7;
+    }
+
+    /* =============================================
+       SECTION: GEAR / PROFESSIONALISM
+       ============================================= */
+    #gear {
+      padding: var(--section-pad) 0;
+      background: var(--black-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .gear-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      margin-top: 48px;
+    }
+    .gear-item {
+      background: var(--black-soft);
+      padding: 32px 28px;
+      transition: background 0.3s;
+    }
+    .gear-item:hover { background: var(--black-card); }
+    .gear-category {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .gear-names {
+      font-family: var(--font-heading);
+      font-size: 14px;
+      color: var(--white-dim);
+      line-height: 1.7;
+    }
+
+    @media (max-width: 768px) {
+      .gear-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* =============================================
+       SECTION: SOCIAL PROOF / METRICS
+       ============================================= */
+    #social-proof {
+      padding: var(--section-pad) 0;
+    }
+
+    .proof-headline {
+      font-family: var(--font-display);
+      font-size: clamp(42px, 6vw, 80px);
+      line-height: 0.92;
+      margin: 20px 0 56px;
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .proof-card {
+      border: 1px solid var(--border);
+      padding: 36px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+    .proof-card:hover { border-color: var(--border-accent); }
+    .proof-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: var(--accent);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.4s var(--ease-out);
+    }
+    .proof-card:hover::before { transform: scaleY(1); }
+
+    .proof-metric {
+      font-family: var(--font-display);
+      font-size: clamp(42px, 5vw, 64px);
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .proof-metric-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--white-dim);
+      margin-bottom: 16px;
+    }
+    .proof-desc {
+      font-size: 14px;
+      color: var(--white-dim);
+      line-height: 1.65;
+    }
+
+    @media (max-width: 768px) {
+      .proof-grid { grid-template-columns: 1fr; }
+    }
+
+    /* =============================================
+       SECTION: COMPARISON
+       ============================================= */
+    #comparison {
+      padding: var(--section-pad) 0;
+      background: var(--black-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 48px;
+    }
+    .comparison-table th {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 20px 28px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .comparison-table th.highlight {
+      color: var(--black);
+      background: var(--accent);
+    }
+    .comparison-table td {
+      padding: 18px 28px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--white-dim);
+    }
+    .comparison-table td.highlight {
+      background: rgba(212,255,0,0.05);
+      color: var(--white);
+      font-weight: 600;
+    }
+    .comparison-table td.feature {
+      color: var(--white);
+      font-family: var(--font-heading);
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .check-y { color: var(--accent); font-size: 16px; }
+    .check-n { color: rgba(255,255,255,0.2); font-size: 14px; }
+
+    @media (max-width: 640px) {
+      .comparison-table th, .comparison-table td { padding: 14px 16px; font-size: 12px; }
+    }
+
+    /* =============================================
+       SECTION: FAQ
+       ============================================= */
+    #faq {
+      padding: var(--section-pad) 0;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 6vw, 100px);
+      align-items: start;
+    }
+    .faq-headline {
+      font-family: var(--font-display);
+      font-size: clamp(42px, 6vw, 80px);
+      line-height: 0.92;
+      margin: 20px 0 20px;
+    }
+    .faq-sub {
+      font-size: 15px;
+      color: var(--white-dim);
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+
+    .faq-list { display: flex; flex-direction: column; gap: 0; }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      padding: 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--white);
+      cursor: none;
+      transition: color 0.25s;
+    }
+    .faq-question:hover { color: var(--accent); }
+    .faq-toggle {
+      width: 24px; height: 24px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: var(--accent);
+      transition: transform 0.3s var(--ease-out), border-color 0.25s;
+    }
+    .faq-item.open .faq-toggle { transform: rotate(45deg); border-color: var(--accent); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.45s var(--ease-out), padding 0.3s;
+    }
+    .faq-item.open .faq-answer { max-height: 300px; }
+    .faq-answer-inner {
+      padding-bottom: 24px;
+      font-size: 14px;
+      color: var(--white-dim);
+      line-height: 1.75;
+    }
+
+    @media (max-width: 768px) {
+      .faq-grid { grid-template-columns: 1fr; }
+    }
+
+    /* =============================================
+       EMAIL CAPTURE (Optional)
+       ============================================= */
+    #email-capture {
+      padding: 80px 0;
+      background: var(--black-mid);
+      border-top: 1px solid var(--border);
+    }
+    .email-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .email-text {
+      flex: 1;
+      min-width: 260px;
+    }
+    .email-headline {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 48px);
+      line-height: 1;
+      margin: 12px 0;
+    }
+    .email-sub {
+      font-size: 14px;
+      color: var(--white-dim);
+      line-height: 1.6;
+    }
+    .email-form {
+      display: flex;
+      gap: 0;
+      flex: 1;
+      min-width: 300px;
+      max-width: 500px;
+    }
+    /* ── PLACEHOLDER: Connect to your email service ── */
+    .email-input {
+      flex: 1;
+      background: var(--black);
+      border: 1px solid var(--border);
+      border-right: none;
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 18px 20px;
+      outline: none;
+      transition: border-color 0.25s;
+    }
+    .email-input::placeholder { color: var(--white-dim); letter-spacing: 0.08em; }
+    .email-input:focus { border-color: var(--accent); }
+    .email-submit {
+      background: var(--accent);
+      color: var(--black);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 18px 24px;
+      border: none;
+      cursor: none;
+      transition: opacity 0.25s;
+      white-space: nowrap;
+    }
+    .email-submit:hover { opacity: 0.85; }
+
+    /* =============================================
+       SECTION: LIMITED AVAILABILITY / URGENCY
+       ============================================= */
+    #availability {
+      padding: var(--section-pad) 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .avail-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 6vw, 100px);
+      align-items: center;
+    }
+
+    .avail-headline {
+      font-family: var(--font-display);
+      font-size: clamp(42px, 6vw, 80px);
+      line-height: 0.9;
+      margin: 20px 0 24px;
+    }
+    .avail-body {
+      font-size: 15px;
+      color: var(--white-dim);
+      line-height: 1.75;
+      margin-bottom: 36px;
+    }
+
+    .avail-calendar {
+      background: var(--black-card);
+      border: 1px solid var(--border);
+      padding: 36px;
+    }
+    .avail-month {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+    .avail-slots { display: flex; flex-direction: column; gap: 10px; }
+    .avail-slot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .avail-slot.booked { opacity: 0.3; }
+    .avail-slot.open { border-color: var(--border-accent); }
+    .slot-status {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .slot-status.open { color: var(--accent); }
+    .slot-status.booked { color: var(--red); }
+
+    @media (max-width: 768px) {
+      .avail-inner { grid-template-columns: 1fr; }
+    }
+
+    /* =============================================
+       CALLOUT BANNER 3 — Accent BG
+       ============================================= */
+    .callout-accent {
+      background: var(--accent);
+      padding: var(--section-pad) 0;
+      text-align: center;
+    }
+    .callout-accent .callout-text {
+      color: var(--black);
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5vw, 72px);
+      line-height: 1;
+      margin-bottom: 32px;
+    }
+    .callout-accent .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--black);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 18px 36px;
+      transition: opacity 0.25s, transform 0.2s;
+    }
+    .callout-accent .btn-dark:hover { opacity: 0.85; transform: translateY(-2px); }
+
+    /* =============================================
+       SECTION: FINAL CTA  ⬅️ MOST IMPORTANT
+       ============================================= */
+    #final-cta {
+      padding: clamp(100px, 14vw, 180px) 0;
+      position: relative;
+      overflow: hidden;
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    /* Background glow */
+    #final-cta::before {
+      content: '';
+      position: absolute;
+      bottom: -40%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(ellipse, rgba(212,255,0,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .final-cta-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 32px;
+    }
+    .final-cta-eyebrow::before, .final-cta-eyebrow::after {
+      content: '';
+      display: block;
+      width: 40px; height: 1px;
+      background: var(--accent);
+    }
+
+    .final-cta-headline {
+      font-family: var(--font-display);
+      font-size: clamp(64px, 12vw, 180px);
+      line-height: 0.88;
+      letter-spacing: -0.01em;
+      margin-bottom: 32px;
+      position: relative;
+      z-index: 1;
+    }
+    .final-cta-headline .line2 {
+      display: block;
+      -webkit-text-stroke: 1px var(--white);
+      color: transparent;
+    }
+    .final-cta-headline .line3 {
+      display: block;
+      color: var(--accent);
+    }
+
+    .final-cta-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(18px, 2vw, 26px);
+      color: var(--white-dim);
+      margin-bottom: 60px;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.55;
+    }
+
+    .final-cta-btn-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-mega {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--accent);
+      color: var(--black);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 24px 56px;
+      box-shadow: 0 0 80px rgba(212,255,0,0.3);
+      transition: box-shadow 0.35s, transform 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-mega::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--black);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.45s var(--ease-inout);
+      z-index: 0;
+    }
+    .btn-mega:hover { box-shadow: 0 0 120px rgba(212,255,0,0.45); transform: translateY(-3px); color: var(--accent); }
+    .btn-mega:hover::before { transform: scaleX(1); transform-origin: left; }
+    .btn-mega span { position: relative; z-index: 1; }
+    .btn-mega .ig-wordmark { position: relative; z-index: 1; font-size: 16px; }
+
+    .final-cta-note {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--white-dim);
+    }
+
+    /* Pulsing ring animation on final CTA */
+    .pulse-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .pulse-ring span {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(212,255,0,0.15);
+      animation: pulseOut 3s ease-out infinite;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .pulse-ring span:nth-child(1) { width: 200px; height: 200px; animation-delay: 0s; }
+    .pulse-ring span:nth-child(2) { width: 350px; height: 350px; animation-delay: 0.6s; }
+    .pulse-ring span:nth-child(3) { width: 500px; height: 500px; animation-delay: 1.2s; }
+    @keyframes pulseOut {
+      0%   { opacity: 0.4; transform: translate(-50%, -50%) scale(0.6); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+    }
+
+    /* =============================================
+       FOOTER
+       ============================================= */
+    #footer {
+      padding: 60px 0 40px;
+      border-top: 1px solid var(--border);
+    }
+    .footer-inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 48px);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .footer-brand span { color: var(--accent); }
+    .footer-tagline {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 16px;
+      color: var(--white-dim);
+    }
+
+    .footer-links { display: flex; flex-direction: column; gap: 10px; }
+    .footer-link-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white-dim);
+      margin-bottom: 4px;
+    }
+    .footer-link {
+      font-family: var(--font-heading);
+      font-size: 14px;
+      color: var(--white-dim);
+      transition: color 0.25s;
+    }
+    .footer-link:hover { color: var(--accent); }
+
+    .footer-ig-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: transparent;
+      border: 1px solid var(--border-accent);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 14px 24px;
+      transition: background 0.3s, color 0.3s;
+    }
+    .footer-ig-btn:hover { background: var(--accent); color: var(--black); }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: rgba(160,160,154,0.4);
+    }
+
+    /* =============================================
+       PROGRESS BAR
+       ============================================= */
+    #progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 2px;
+      background: var(--accent);
+      width: 0%;
+      z-index: 9998;
+      transition: width 0.1s linear;
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    /* =============================================
+       NOISE TEXTURE OVERLAY (global)
+       ============================================= */
+    #noise {
+      position: fixed;
+      inset: 0;
+      z-index: 1001;
+      pointer-events: none;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NOISE TEXTURE -->
+  <div id="noise"></div>
+
+  <!-- PROGRESS BAR -->
+  <div id="progress-bar"></div>
+
+  <!-- CUSTOM CURSOR -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- =============================================
+       FLOATING CTA BUTTON
+       ============================================= -->
+  <div id="floating-cta">
+    <!-- ── EDIT: Replace [YOUR INSTAGRAM LINK] with your actual Instagram URL ── -->
+    <a href="[YOUR INSTAGRAM LINK]" target="_blank" rel="noopener" class="float-btn">
+      <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+      </svg>
+      View Portfolio
+    </a>
+  </div>
+
+  <!-- =============================================
+       STICKY NAVIGATION
+       ============================================= -->
+  <nav id="nav" role="navigation" aria-label="Main navigation">
+    <!-- ── EDIT: Replace [YOUR BRAND NAME] ── -->
+    <div class="nav-logo">[YOUR BRAND<span>.</span>]</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#moments">Work</a></li>
+      <li><a href="#testimonials">Clients</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <!-- ── EDIT: Replace [YOUR INSTAGRAM LINK] ── -->
+    <a href="[YOUR INSTAGRAM LINK]" target="_blank" rel="noopener" class="nav-cta">View Portfolio ↗</a>
+  </nav>
+
+  <!-- =============================================
+       SECTION 1: HERO
+       ============================================= -->
+  <section id="hero" aria-label="Hero">
+    <!-- ── BACKGROUND: Replace inline style background with your hero image ──
+         e.g. style="background-image: url('hero.jpg');"              ── -->
+    <div class="hero-bg" id="hero-bg"></div>
+    <div class="hero-streak"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">Concert Photography</p>
+      <!-- ── EDIT: Customize your headline ── -->
+      <h1 class="hero-headline">
+        Every<br>
+        <span class="outline">Stage</span><br>
+        <span class="accent">Remembered.</span>
+      </h1>
+      <!-- ── EDIT: Your subheadline ── -->
+      <p class="hero-sub">
+        High-end concert photography for artists, labels, and venues who refuse to disappear into the noise.
+      </p>
+      <div class="hero-actions">
+        <!-- ── EDIT: Replace [YOUR INSTAGRAM LINK] ── -->
+        <a href="[YOUR INSTAGRAM LINK]" target="_blank" rel="noopener" class="btn-primary">
+          See My Work on Instagram <span class="arrow">→</span>
+        </a>
+        <a href="#about" class="btn-ghost">Who I Am ↓</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll" aria-hidden="true">
+      <div class="hero-scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- =============================================
+       CREDIBILITY STRIP — Scrolling ticker
+       ============================================= -->
+  <div id="credibility" aria-hidden="true">
+    <div class="ticker-wrapper">
+      <!-- ── Duplicated for seamless loop ── -->
+      <div class="ticker-track">
+        <!-- ── EDIT: Replace [VENUE/ARTIST/LABEL] with real names ── -->
+        <span class="ticker-item">[VENUE NAME]</span>
+        <span class="ticker-item">[ARTIST NAME]</span>
+        <span class="ticker-item">[FESTIVAL NAME]</span>
+        <span class="ticker-item">[LABEL NAME]</span>
+        <span class="ticker-item">[VENUE NAME]</span>
+        <span class="ticker-item">[ARTIST NAME]</span>
+        <span class="ticker-item">[FESTIVAL NAME]</span>
+        <span class="ticker-item">[LABEL NAME]</span>
+        <!-- Duplicate for seamless loop -->
+        <span class="ticker-item">[VENUE NAME]</span>
+        <span class="ticker-item">[ARTIST NAME]</span>
+        <span class="ticker-item">[FESTIVAL NAME]</span>
+        <span class="ticker-item">[LABEL NAME]</span>
+        <span class="ticker-item">[VENUE NAME]</span>
+        <span class="ticker-item">[ARTIST NAME]</span>
+        <span class="ticker-item">[FESTIVAL NAME]</span>
+        <span class="ticker-item">[LABEL NAME]</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =============================================
+       SECTION 2: STATS
+       ============================================= -->
+  <section id="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <!-- ── EDIT: Update numbers to match your real stats ── -->
+        <div class="stat-item reveal">
+          <span class="stat-number">500+</span>
+          <span class="stat-label">Shows Shot</span>
+        </div>
+        <div class="stat-item reveal reveal-delay-1">
+          <span class="stat-number">120+</span>
+          <span class="stat-label">Artists Worked With</span>
+        </div>
+        <div class="stat-item reveal reveal-delay-2">
+          <span class="stat-number">8</span>
+          <span class="stat-label">Years in the Industry</span>
+        </div>
+        <div class="stat-item reveal reveal-delay-3">
+          <span class="stat-number">40+</span>
+          <span class="stat-label">Venues &amp; Festivals</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       WORKED WITH — Logo placeholder strip
+       ============================================= -->
+  <section id="worked-with">
+    <div class="container">
+      <div class="worked-with-inner reveal">
+        <span class="worked-with-label">Worked With</span>
+        <div class="logo-strip">
+          <!-- ── EDIT: Replace .logo-placeholder divs with <img> tags of actual logos ── -->
+          <div class="logo-placeholder" title="[BRAND/VENUE LOGO]"></div>
+          <div class="logo-placeholder" title="[BRAND/VENUE LOGO]"></div>
+          <div class="logo-placeholder" title="[BRAND/VENUE LOGO]"></div>
+          <div class="logo-placeholder" title="[BRAND/VENUE LOGO]"></div>
+          <div class="logo-placeholder" title="[BRAND/VENUE LOGO]"></div>
+          <div class="logo-placeholder" title="[BRAND/VENUE LOGO]"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       SECTION 3: ABOUT
+       ============================================= -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image-wrap reveal">
+          <!-- ── IMAGE PLACEHOLDER ── -->
+          <div class="about-img"></div>
+          <div class="about-accent-box"></div>
+        </div>
+        <div class="about-content">
+          <span class="label reveal">The Photographer</span>
+          <!-- ── EDIT: Your name in the headline ── -->
+          <h2 class="about-headline reveal reveal-delay-1">
+            Built for<br>the Pit.
+          </h2>
+          <!-- ── EDIT: Your personal brand story ── -->
+          <p class="about-body reveal reveal-delay-2">
+            I'm <strong>[YOUR NAME]</strong> — and I've been obsessing over live music photography since [YEAR]. Not from a press box. From the front row, the pit, the side stage. Wherever the energy is rawest.
+          </p>
+          <p class="about-body reveal reveal-delay-3">
+            I don't document shows. I <strong>capture performances</strong> — the split-second that defines an artist's night, the frame that makes a fan remember where they were standing. My work lives at the intersection of technical precision and instinctive storytelling.
+          </p>
+          <p class="about-body reveal reveal-delay-4">
+            From <strong>underground club nights</strong> to <strong>arena tours</strong>, the approach is always the same: arrive prepared, disappear into the crowd, and come back with images that move people.
+          </p>
+          <!-- ── EDIT: Your name for the signature ── -->
+          <p class="about-signature reveal reveal-delay-4">— [YOUR NAME]</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       SECTION 4: SIGNATURE STYLE
+       ============================================= -->
+  <section id="style">
+    <div class="container">
+      <div class="style-grid">
+        <div>
+          <span class="label reveal">My Approach</span>
+          <h2 class="style-headline reveal reveal-delay-1">
+            Not just<br>photos.<br>
+            <span class="outline">Proof.</span>
+          </h2>
+          <p class="about-body reveal reveal-delay-2" style="max-width:420px">
+            Every artist deserves a visual identity as powerful as their music. My editing style is cinematic, intentional, and instantly recognizable — dark tones, high contrast, and light that feels like it was carved from the stage itself.
+          </p>
+        </div>
+        <div class="style-pillars">
+          <!-- ── EDIT: Customize these style pillars ── -->
+          <div class="style-pillar reveal">
+            <span class="pillar-num">01</span>
+            <div>
+              <p class="pillar-title">Cinematic Exposure</p>
+              <p class="pillar-desc">Every shot is exposed to tell a story — not just expose a scene. Light is a character, not a condition.</p>
+            </div>
+          </div>
+          <div class="style-pillar reveal reveal-delay-1">
+            <span class="pillar-num">02</span>
+            <div>
+              <p class="pillar-title">Decisive Moments</p>
+              <p class="pillar-desc">I shoot 3-second windows that most photographers miss. Years of live shooting means I know exactly when to press.</p>
+            </div>
+          </div>
+          <div class="style-pillar reveal reveal-delay-2">
+            <span class="pillar-num">03</span>
+            <div>
+              <p class="pillar-title">Signature Post-Processing</p>
+              <p class="pillar-desc">Dark, rich, high-contrast edits that feel like the music sounds — delivered in 48 hours, every time.</p>
+            </div>
+          </div>
+          <div class="style-pillar reveal reveal-delay-3">
+            <span class="pillar-num">04</span>
+            <div>
+              <p class="pillar-title">Artist-First Mindset</p>
+              <p class="pillar-desc">You're not hiring a camera operator. You're partnering with someone who lives and breathes the scene.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALLOUT BANNER 1 -->
+  <div class="callout-banner">
+    <div class="container">
+      <p class="callout-text reveal">
+        The best shots live on <span class="accent">@[YOUR_INSTAGRAM_HANDLE]</span>
+      </p>
+      <!-- ── EDIT: Replace [YOUR INSTAGRAM LINK] ── -->
+      <a href="[YOUR INSTAGRAM LINK]" target="_blank" rel="noopener" class="btn-primary reveal reveal-delay-1">
+        Open Instagram Portfolio <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- =============================================
+       SECTION 5: SERVICES
+       ============================================= -->
+  <section id="services">
+    <div class="container">
+      <div class="services-header">
+        <div>
+          <span class="label reveal">What I Offer</span>
+          <h2 class="services-headline reveal reveal-delay-1">
+            Services<br>&amp; Coverage
+          </h2>
+        </div>
+        <!-- ── EDIT: Replace [YOUR INSTAGRAM LINK] ── -->
+        <a href="[YOUR INSTAGRAM LINK]" target="_blank" rel="noopener" class="btn-outline reveal reveal-delay-2">
+          See Examples ↗
+        </a>
+      </div>
+      <div class="services-grid">
+        <!-- ── EDIT: Customize service offerings ── -->
+        <div class="service-card reveal">
+          <p class="service-num">01</p>
+          <div class="service-icon">🎤</div>
+          <h3 class="service-title">Concert & Live Show Coverage</h3>
+          <p class="service-desc">Full-show documentation from load-in to encore. Pit access, stage-side angles, crowd energy — all of it. Delivered in 48 hours.</p>
+          <span class="service-arrow">View Examples →</span>
+        </div>
+        <div class="service-card reveal reveal-delay-1">
+          <p class="service-num">02</p>
+          <div class="service-icon">🎸</div>
+          <h3 class="service-title">Artist Portraits & Press Shots</h3>
+          <p class="service-desc">On-location and studio portraits built for press kits, streaming profiles, and editorial features. Looks that match your sonic identity.</p>
+          <span class="service-arrow">View Examples →</span>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <p class="service-num">03</p>
+          <div class="service-icon">🏟️</div>
+          <h3 class="service-title">Festival & Multi-Stage Events</h3>
+          <p class="service-desc">Multi-photographer coordination, full-festival coverage, rapid turnaround for social media, and archival quality for long-term use.</p>
+          <span class="service-arrow">View Examples →</span>
+        </div>
+        <div class="service-card reveal reveal-delay-3">
+          <p class="service-num">04</p>
+          <div class="service-icon">🎬</div>
+          <h3 class="service-title">Tour Documentation</h3>
+          <p class="service-desc">Travel with your tour. Behind-the-scenes, travel days, soundcheck, and show — the complete story of a run on the road.</p>
+          <span class="service-arrow">View Examples →</span>
+        </div>
+        <div class="service-card reveal reveal-delay-1">
+          <p class="service-num">05</p>
+          <div class="service-icon">📸</div>
+          <h3 class="service-title">Venue & Promoter Coverage</h3>
+          <p class="service-desc">Recurring coverage packages for venues, promoters, and booking agencies. Build a visual brand around your events — consistently.</p>
+          <span class="service-arrow">View Examples →</span>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <p class="service-num">06</p>
+          <div class="service-icon">🌐</div>
+          <h3 class="service-title">Social Content &amp; Licensing</h3>
+          <p class="service-desc">Platform-optimized content packages. Images licensed for use across all platforms, PR campaigns, merchandise, and publications.</p>
+          <span class="service-arrow">View Examples →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       SECTION 6: WHY CHOOSE ME
+       ============================================= -->
+  <section id="why">
+    <div class="container">
+      <div class="why-grid">
+        <div>
+          <span class="label reveal">The Difference</span>
+          <h2 class="why-headline reveal reveal-delay-1">Why This<br>Matters.</h2>
+          <blockquote class="why-big-quote reveal reveal-delay-2">
+            <!-- ── EDIT: Your power statement ── -->
+            "Artists who invest in great photography don't just look good — they're taken seriously. Every image is a first impression you can't unlearn."
+          </blockquote>
+          <!-- ── EDIT: Replace [YOUR INSTAGRAM LINK] ── -->
+          <a href="[YOUR INSTAGRAM LINK]" target="_blank" rel="noopener" class="btn-primary reveal reveal-delay-3">
+            Judge for Yourself <span class="arrow">→</span>
+          </a>
+        </div>
+        <div class="why-list">
+          <!-- ── EDIT: Customize your value props ── -->
+          <div class="why-item reveal">
+            <div class="why-check">
+              <svg viewBox="0 0 12 12" fill="none" stroke-width="1.5"><polyline points="2,6 5,9 10,3"/></svg>
+            </div>
+            <div>
+              <p class="why-item-title">48-Hour Delivery Guarantee</p>
+              <p class="why-item-desc">Your images are ready before the social media window closes. No chasing, no waiting weeks.</p>
+            </div>
+          </div>
+          <div class="why-item reveal reveal-delay-1">
+            <div class="why-check">
+              <svg viewBox="0 0 12 12" fill="none" stroke-width="1.5"><polyline points="2,6 5,9 10,3"/></svg>
+            </div>
+            <div>
+              <p class="why-item-title">Venue & Press Access Experience</p>
+              <p class="why-item-desc">I know how to work within pit restrictions, press rules, and security protocols without missing a shot.</p>
+            </div>
+          </div>
+          <div class="why-item reveal reveal-delay-2">
+            <div class="why-check">
+              <svg viewBox="0 0 12 12" fill="none" stroke-width="1.5"><polyline points="2,6 5,9 10,3"/></svg>
+            </div>
+            <div>
+              <p class="why-item-title">Industry-Standard Gear</p>
+              <p class="why-item-desc">Shot on professional full-frame bodies with fast primes built for extreme low-light performance.</p>
+            </div>
+          </div>
+          <div class="why-item reveal reveal-delay-3">
+            <div class="why-check">
+              <svg viewBox="0 0 12 12" fill="none" stroke-width="1.5"><polyline points="2,6 5,9 10,3"/></svg>
+            </div>
+            <div>
+              <p class="why-item-title">Signature Editing — Not a Preset</p>
+              <p class="why-item-desc">Every image is hand-edited with a consistent visual language. No AI batch processing. No generic Lightroom filters.</p>
+            </div>
+          </div>
+          <div class="why-item reveal reveal-delay-4">
+            <div class="why-check">
+              <svg viewBox="0 0 12 12" fill="none" stroke-width="1.5"><polyline points="2,6 5,9 10,3"/></svg>
+            </div>
+            <div>
+              <p class="why-item-title">Full Usage Rights Included</p>
+              <p class="why-item-desc">No surprise licensing fees. Use your images anywhere — social, press, merch, streaming, print — indefinitely.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       SECTION 7: FEATURED MOMENTS (Tease Gallery)
+       ============================================= -->
+  <section id="moments">
+    <div class="container">
+      <div class="moments-header">
+        <div>
+          <span class="label reveal">Selected Work</span>
+          <h2 class="moments-headline reveal reveal-delay-1">Featured<br>Moments</h2>
+        </div>
+        <p class="about-body reveal reveal-delay-2" style="max-width:320px; margin:0">
+          A small glimpse. The full portfolio lives on Instagram.
+        </p>
+      </div>
+      <!-- ── IMAGE GRID PLACEHOLDERS ── -->
+      <!-- ── EDIT: Set background-image on each .img-inner div ── -->
+      <!-- ── e.g. style="background-image: url('shot1.jpg');" ── -->
+      <div class="moments-grid">
+        <div class="moment-img moment-1 reveal">
+          <div class="img-inner"></div>
+          <div class="img-overlay"></div>
+        </div>
+        <div class="moment-img moment-2 reveal reveal-delay-1">
+          <div class="img-inner"></div>
+          <div class="img-overlay"></div>
+        </div>
+        <div class="moment-img moment-3 reveal reveal-delay-2">
+          <div class="img-inner"></div>
+          <div class="img-overlay"></div>
+        </div>
+        <div class="moment-img moment-4 reveal">
+          <div class="img-inner"></div>
+          <div class="img-overlay"></div>
+        </div>
+        <div class="moment-img moment-5 reveal reveal-delay-1">
+          <div class="img-inner"></div>
+          <div class="img-overlay"></div>
+        </div>
+        <div class="moment-img moment-6 reveal reveal-delay-2">
+          <div class="img-inner"></div>
+          <div class="img-overlay"></div>
+        </div>
+      </div>
+      <div class="moments-cta">
+        <p>This is 6 images. Instagram has hundreds.</p>
+        <!-- ── EDIT: Replace [YOUR INSTAGRAM LINK] ── -->
+        <a href="[YOUR INSTAGRAM LINK]" target="_blank" rel="noopener" class="btn-primary">
+          See the Full Portfolio on Instagram <span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALLOUT BANNER 2 -->
+  <div class="container" style="padding-top:0; padding-bottom: clamp(40px,5vw,80px);">
+    <div class="callout-dark reveal">
+      <p class="callout-dark-text">
+        Limited slots open for <span class="accent">[CURRENT MONTH/SEASON]</span>
+      </p>
+      <!-- ── EDIT: Replace [YOUR INSTAGRAM LINK] ── -->
+      <a href="[YOUR INSTAGRAM LINK]" target="_blank" rel="noopener" class="btn-primary">
+        Inquire via Instagram DM <span class="arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- =============================================
+       SECTION 8: TESTIMONIALS
+       ============================================= -->
+  <section id="testimonials">
+    <div class="container">
+      <span class="label reveal">What Clients Say</span>
+      <h2 class="testimonials-headline reveal reveal-delay-1">
+        Results that<br>speak louder.
+      </h2>
+      <div class="testimonials-grid">
+        <!-- ── EDIT: Replace with real testimonials ── -->
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">
+            "[TESTIMONIAL TEXT — e.g. 'These images changed how labels and promoters looked at us. Suddenly we had a visual brand that matched our sound. Worth every penny and more.']"
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar"></div>
+            <div>
+              <p class="testimonial-name">[CLIENT NAME]</p>
+              <p class="testimonial-role">[ROLE / BAND / VENUE]</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-1">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">
+            "[TESTIMONIAL TEXT — e.g. 'Fastest turnaround I've ever experienced. Show was on Friday, had images live by Saturday morning. My socials have never looked so good.']"
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar"></div>
+            <div>
+              <p class="testimonial-name">[CLIENT NAME]</p>
+              <p class="testimonial-role">[ROLE / BAND / VENUE]</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">
+            "[TESTIMONIAL TEXT — e.g. 'Booked for our festival three years running. The energy captured in these shots is unreal — they make our marketing look world-class.']"
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar"></div>
+            <div>
+              <p class="testimonial-name">[CLIENT NAME]</p>
+              <p class="testimonial-role">[ROLE / BAND / VENUE]</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       SECTION 9: BEHIND THE SCENES
+       ============================================= -->
+  <section id="bts">
+    <div class="container">
+      <div class="bts-grid">
+        <div>
+          <span class="label reveal">The Process</span>
+          <h2 class="about-headline reveal reveal-delay-1" style="font-size:clamp(40px,5vw,72px)">
+            How it<br>works.
+          </h2>
+          <div class="bts-steps">
+            <!-- ── EDIT: Customize steps ── -->
+            <div class="bts-step reveal">
+              <span class="bts-step-num">01</span>
+              <div>
+                <p class="bts-step-title">Initial Brief</p>
+                <p class="bts-step-desc">DM me on Instagram. We talk about the show, your goals, usage rights, and timeline. Simple, fast, no bureaucratic nonsense.</p>
+              </div>
+            </div>
+            <div class="bts-step reveal reveal-delay-1">
+              <span class="bts-step-num">02</span>
+              <div>
+                <p class="bts-step-title">Show Day</p>
+                <p class="bts-step-desc">I arrive early. Scout the stage, plan the angles, talk to your team. Then I disappear and do what I do.</p>
+              </div>
+            </div>
+            <div class="bts-step reveal reveal-delay-2">
+              <span class="bts-step-num">03</span>
+              <div>
+                <p class="bts-step-title">Overnight Edit</p>
+                <p class="bts-step-desc">Hand-edited selection delivered via private gallery within 48 hours. Full resolution, ready to post.</p>
+              </div>
+            </div>
+            <div class="bts-step reveal reveal-delay-3">
+              <span class="bts-step-num">04</span>
+              <div>
+                <p class="bts-step-title">Delivery &amp; Rights</p>
+                <p class="bts-step-desc">Full usage rights for all delivered images. Use them however, forever. No strings, no surprise invoices.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bts-image-col reveal reveal-delay-2">
+          <!-- ── IMAGE PLACEHOLDER: Replace with your BTS/gear photo ── -->
+          <div class="bts-img"></div>
+          <div class="bts-badge">
+            <!-- ── EDIT: Your favorite gear spec ── -->
+            Shot on [YOUR CAMERA BODY]
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       SECTION 10: ARTIST / CLIENT FOCUS
+       ============================================= -->
+  <section id="artist-focus">
+    <div class="container">
+      <div class="focus-inner">
+        <span class="label reveal" style="margin: 0 auto 20px;">Made For</span>
+        <h2 class="focus-headline reveal reveal-delay-1">
+          Artists.<br>
+          <span class="outline">Managers.</span><br>
+          Venues.
+        </h2>
+        <p class="focus-body reveal reveal-delay-2">
+          Whether you're an <strong style="color:var(--white)">independent artist</strong> building your first press kit, a <strong style="color:var(--white)">label</strong> managing a roster of talent, or a <strong style="color:var(--white)">venue</strong> that needs consistent, premium event documentation — this is built for you.
+        </p>
+        <div class="focus-tags reveal reveal-delay-3">
+          <span class="tag">Independent Artists</span>
+          <span class="tag">Touring Bands</span>
+          <span class="tag">Record Labels</span>
+          <span class="tag">Festival Promoters</span>
+          <span class="tag">Booking Agencies</span>
+          <span class="tag">Live Venues</span>
+          <span class="tag">Music PR Firms</span>
+          <span class="tag">Management Teams</span>
+        </div>
+        <!-- ── EDIT: Replace [YOUR INSTAGRAM LINK] ── -->
+        <a href="[YOUR INSTAGRAM LINK]" target="_blank" rel="noopener" class="btn-primary reveal reveal-delay-4">
+          Let's Work Together <span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       SECTION 11: TIMELINE / EXPERIENCE
+       ============================================= -->
+  <section id="experience">
+    <div class="container">
+      <span class="label reveal">The Journey</span>
+      <h2 class="about-headline reveal reveal-delay-1" style="font-size:clamp(40px,5vw,72px); margin: 20px 0 0">
+        A career built<br>in the dark.
+      </h2>
+      <div class="timeline">
+        <!-- ── EDIT: Replace with your actual career milestones ── -->
+        <div class="timeline-item reveal">
+          <p class="timeline-year">[YEAR]</p>
+          <p class="timeline-title">First Press Credential</p>
+          <p class="timeline-desc">Shot my first credentialed show at [VENUE]. Three songs, no flash, everything changed.</p>
+        </div>
+        <div class="timeline-item reveal reveal-delay-1">
+          <p class="timeline-year">[YEAR]</p>
+          <p class="timeline-title">First Major Label Commission</p>
+          <p class="timeline-desc">Commissioned by [LABEL PLACEHOLDER] to document a [NUMBER]-date tour through [REGION].</p>
+        </div>
+        <div class="timeline-item reveal reveal-delay-2">
+          <p class="timeline-year">[YEAR]</p>
+          <p class="timeline-title">Festival Residency</p>
+          <p class="timeline-desc">Became the official photographer for [FESTIVAL NAME], covering [NUMBER]+ stages across [NUMBER] days.</p>
+        </div>
+        <div class="timeline-item reveal reveal-delay-3">
+          <p class="timeline-year">[YEAR]</p>
+          <p class="timeline-title">Editorial Publication</p>
+          <p class="timeline-desc">Work featured in [PUBLICATION NAME], [PUBLICATION NAME], and [PUBLICATION NAME].</p>
+        </div>
+        <div class="timeline-item reveal reveal-delay-4">
+          <p class="timeline-year">Now</p>
+          <p class="timeline-title">Selective. Intentional. Available.</p>
+          <p class="timeline-desc">Taking a limited number of projects per month. If you're reading this, there may still be a slot for you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       SECTION 12: GEAR / PROFESSIONALISM
+       ============================================= -->
+  <section id="gear">
+    <div class="container">
+      <span class="label reveal">Professional Equipment</span>
+      <h2 class="about-headline reveal reveal-delay-1" style="font-size:clamp(36px,4vw,60px); margin: 20px 0 0">
+        Tools that don't fail<br>when the moment doesn't repeat.
+      </h2>
+      <div class="gear-grid">
+        <!-- ── EDIT: Replace with your actual gear ── -->
+        <div class="gear-item reveal">
+          <p class="gear-category">Camera Bodies</p>
+          <p class="gear-names">[CAMERA BODY 1]<br>[CAMERA BODY 2 — Backup]</p>
+        </div>
+        <div class="gear-item reveal reveal-delay-1">
+          <p class="gear-category">Primary Lenses</p>
+          <p class="gear-names">[LENS 1]<br>[LENS 2]<br>[LENS 3]</p>
+        </div>
+        <div class="gear-item reveal reveal-delay-2">
+          <p class="gear-category">Storage &amp; Backup</p>
+          <p class="gear-names">Dual card slots<br>Encrypted offsite backup<br>Cloud redundancy</p>
+        </div>
+        <div class="gear-item reveal reveal-delay-3">
+          <p class="gear-category">Post-Processing</p>
+          <p class="gear-names">Adobe Lightroom Classic<br>Capture One<br>Calibrated display</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       SECTION 13: SOCIAL PROOF / METRICS
+       ============================================= -->
+  <section id="social-proof">
+    <div class="container">
+      <span class="label reveal">Social Reach</span>
+      <h2 class="proof-headline reveal reveal-delay-1">
+        Numbers that<br>open doors.
+      </h2>
+      <div class="proof-grid">
+        <!-- ── EDIT: Replace with your actual Instagram/social stats ── -->
+        <div class="proof-card reveal">
+          <p class="proof-metric">[XX]K</p>
+          <p class="proof-metric-label">Instagram Followers</p>
+          <p class="proof-desc">An engaged audience of music fans, industry professionals, and fellow photographers following my work.</p>
+        </div>
+        <div class="proof-card reveal reveal-delay-1">
+          <p class="proof-metric">[XX]%</p>
+          <p class="proof-metric-label">Average Engagement Rate</p>
+          <p class="proof-desc">Well above platform average — because the work actually resonates, not just reaches.</p>
+        </div>
+        <div class="proof-card reveal reveal-delay-2">
+          <p class="proof-metric">[XXX]+</p>
+          <p class="proof-metric-label">Press Features</p>
+          <p class="proof-desc">Images published in recognized music media, artist press kits, and editorial outlets internationally.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       SECTION 14: COMPARISON
+       ============================================= -->
+  <section id="comparison">
+    <div class="container">
+      <span class="label reveal">Why Not Just Anyone?</span>
+      <h2 class="about-headline reveal reveal-delay-1" style="font-size:clamp(38px,5vw,68px); margin:20px 0 0">
+        Not all concert photographers<br>are the same.
+      </h2>
+      <div style="overflow-x:auto; -webkit-overflow-scrolling: touch;">
+        <table class="comparison-table reveal reveal-delay-2">
+          <thead>
+            <tr>
+              <th>What You Need</th>
+              <th class="highlight">
+                <!-- ── EDIT: [YOUR BRAND NAME] ── -->
+                [YOUR BRAND NAME]
+              </th>
+              <th>Typical Photographer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="feature">48-Hour Delivery</td>
+              <td class="highlight"><span class="check-y">✓ Always</span></td>
+              <td><span class="check-n">✗ Often 1–2 weeks</span></td>
+            </tr>
+            <tr>
+              <td class="feature">Hand-Edited (No Presets)</td>
+              <td class="highlight"><span class="check-y">✓ Every image</span></td>
+              <td><span class="check-n">✗ Batch processed</span></td>
+            </tr>
+            <tr>
+              <td class="feature">Full Usage Rights Included</td>
+              <td class="highlight"><span class="check-y">✓ Unlimited use</span></td>
+              <td><span class="check-n">✗ Often extra cost</span></td>
+            </tr>
+            <tr>
+              <td class="feature">Pit Access Experience</td>
+              <td class="highlight"><span class="check-y">✓ 500+ shows</span></td>
+              <td><span class="check-n">✗ Hit or miss</span></td>
+            </tr>
+            <tr>
+              <td class="feature">Consistent Visual Identity</td>
+              <td class="highlight"><span class="check-y">✓ Signature style</span></td>
+              <td><span class="check-n">✗ Varies widely</span></td>
+            </tr>
+            <tr>
+              <td class="feature">Industry Connections</td>
+              <td class="highlight"><span class="check-y">✓ Labels, venues, PR</span></td>
+              <td><span class="check-n">✗ Typically limited</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALLOUT ACCENT BANNER -->
+  <div class="callout-accent">
+    <div class="container">
+      <p class="callout-text">
+        Your next show deserves documentation that lasts.
+      </p>
+      <!-- ── EDIT: Replace [YOUR INSTAGRAM LINK] ── -->
+      <a href="[YOUR INSTAGRAM LINK]" target="_blank" rel="noopener" class="btn-dark">
+        Book via Instagram DM <span class="arrow" style="color:var(--accent)">→</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- =============================================
+       SECTION 15: FAQ
+       ============================================= -->
+  <section id="faq">
+    <div class="container">
+      <div class="faq-grid">
+        <div>
+          <span class="label reveal">Common Questions</span>
+          <h2 class="faq-headline reveal reveal-delay-1">Let's clear the air.</h2>
+          <p class="faq-sub reveal reveal-delay-2">
+            Still have a question after reading through? DM me directly on Instagram — I respond to every message within 24 hours.
+          </p>
+          <!-- ── EDIT: Replace [YOUR INSTAGRAM LINK] ── -->
+          <a href="[YOUR INSTAGRAM LINK]" target="_blank" rel="noopener" class="btn-outline reveal reveal-delay-3">
+            DM Me on Instagram ↗
+          </a>
+        </div>
+        <div class="faq-list reveal reveal-delay-2">
+          <!-- ── EDIT: Customize FAQ answers ── -->
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              How do I book you for a show?
+              <span class="faq-toggle" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" role="region">
+              <div class="faq-answer-inner">
+                The simplest way is to DM me on Instagram with your show date, venue, and any specific needs. I'll respond within 24 hours. No intake forms, no waiting lists — just a direct conversation.
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              How far in advance should I book?
+              <span class="faq-toggle" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" role="region">
+              <div class="faq-answer-inner">
+                Ideally [X]–[X] weeks for individual shows. Festival and tour coverage should be planned [X]+ months ahead. I take a limited number of projects per month — if a date is available, I'll tell you immediately.
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              What's included in the price?
+              <span class="faq-toggle" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" role="region">
+              <div class="faq-answer-inner">
+                Full coverage of the show, professionally edited selects (typically [X]–[X] images), delivery via private gallery, and full usage rights — forever. No hidden fees, no per-image pricing, no license renewals.
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              Do you shoot internationally?
+              <span class="faq-toggle" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" role="region">
+              <div class="faq-answer-inner">
+                Yes. Travel is factored into project quotes. For tours, extended travel packages are available. I've worked across [REGIONS/COUNTRIES PLACEHOLDER] — reach out regardless of where your show is.
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              Can I see more of your work?
+              <span class="faq-toggle" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" role="region">
+              <div class="faq-answer-inner">
+                My Instagram is where the full portfolio lives — hundreds of images from [GENRE/SCENE] shows, festivals, and artist sessions. Follow @[YOUR_INSTAGRAM_HANDLE] for new work daily. That's where all inquiries start too.
+              </div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              What if I'm a new / independent artist?
+              <span class="faq-toggle" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" role="region">
+              <div class="faq-answer-inner">
+                Some of my favorite projects have been with independent artists who are serious about their brand. Budget-conscious packages exist for DIY artists. Message me — every conversation starts fresh.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       EMAIL CAPTURE (Optional)
+       ============================================= -->
+  <section id="email-capture">
+    <div class="container">
+      <div class="email-inner">
+        <div class="email-text">
+          <span class="label reveal">Stay in the Loop</span>
+          <h3 class="email-headline reveal reveal-delay-1">Before the<br>next tour drops.</h3>
+          <p class="email-sub reveal reveal-delay-2">
+            Get notified when new availability opens up and see behind-the-scenes work before it hits Instagram.
+          </p>
+        </div>
+        <!-- ── EDIT: Connect to Mailchimp, ConvertKit, etc. ── -->
+        <div class="email-form reveal reveal-delay-2">
+          <input type="email" class="email-input" placeholder="your@email.com" aria-label="Email address" />
+          <button class="email-submit" type="button">Notify Me</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       SECTION 16: LIMITED AVAILABILITY
+       ============================================= -->
+  <section id="availability">
+    <div class="container">
+      <div class="avail-inner">
+        <div>
+          <span class="label reveal">Availability</span>
+          <h2 class="avail-headline reveal reveal-delay-1">
+            I only take<br>what I can<br><span style="color:var(--accent)">do justice.</span>
+          </h2>
+          <p class="avail-body reveal reveal-delay-2">
+            I don't take every job that comes in. I take the ones I can shoot exceptionally. That means limited slots per month, selective booking, and full focus on every project I commit to.
+          </p>
+          <p class="avail-body reveal reveal-delay-3">
+            If you see an open slot below, it won't last. The best way to secure a date is to DM on Instagram immediately.
+          </p>
+          <!-- ── EDIT: Replace [YOUR INSTAGRAM LINK] ── -->
+          <a href="[YOUR INSTAGRAM LINK]" target="_blank" rel="noopener" class="btn-primary reveal reveal-delay-4">
+            Claim Your Slot via Instagram <span class="arrow">→</span>
+          </a>
+        </div>
+        <div class="avail-calendar reveal reveal-delay-2">
+          <!-- ── EDIT: Update month and dates ── -->
+          <p class="avail-month">[Month Year] — Availability</p>
+          <div class="avail-slots">
+            <div class="avail-slot booked">
+              <span>[DATE PLACEHOLDER]</span>
+              <span class="slot-status booked">Booked</span>
+            </div>
+            <div class="avail-slot booked">
+              <span>[DATE PLACEHOLDER]</span>
+              <span class="slot-status booked">Booked</span>
+            </div>
+            <div class="avail-slot open">
+              <span>[DATE PLACEHOLDER]</span>
+              <span class="slot-status open">1 Slot Open</span>
+            </div>
+            <div class="avail-slot booked">
+              <span>[DATE PLACEHOLDER]</span>
+              <span class="slot-status booked">Booked</span>
+            </div>
+            <div class="avail-slot open">
+              <span>[DATE PLACEHOLDER]</span>
+              <span class="slot-status open">Available</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       FINAL CTA SECTION ⬅️ MOST IMPORTANT SECTION
+       ============================================= -->
+  <section id="final-cta">
+    <div class="pulse-ring" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="container" style="position:relative; z-index:1;">
+      <div class="final-cta-eyebrow reveal">The Work Speaks</div>
+      <h2 class="final-cta-headline reveal reveal-delay-1">
+        See It.<br>
+        <span class="line2">Feel It.</span>
+        <span class="line3">Book It.</span>
+      </h2>
+      <p class="final-cta-sub reveal reveal-delay-2">
+        Everything you need to make a decision is on Instagram. Hundreds of images. Real shows. Real artists. No fluff.
+      </p>
+      <div class="final-cta-btn-wrap reveal reveal-delay-3">
+        <!-- ── THE MOST IMPORTANT BUTTON. EDIT: Replace [YOUR INSTAGRAM LINK] ── -->
+        <a href="[YOUR INSTAGRAM LINK]" target="_blank" rel="noopener" class="btn-mega">
+          <svg style="width:20px;height:20px;position:relative;z-index:1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+          </svg>
+          <span>View Full Portfolio on Instagram</span>
+          <span class="ig-wordmark">→</span>
+        </a>
+        <p class="final-cta-note">
+          <!-- ── EDIT: [YOUR_INSTAGRAM_HANDLE] ── -->
+          @[YOUR_INSTAGRAM_HANDLE] &nbsp;·&nbsp; DMs open &nbsp;·&nbsp; Responds within 24h
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       FOOTER
+       ============================================= -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <!-- ── EDIT: [YOUR BRAND NAME] ── -->
+          <p class="footer-brand">[YOUR BRAND<span>.]</span></p>
+          <!-- ── EDIT: Your tagline ── -->
+          <p class="footer-tagline">[Your tagline or city/genre]</p>
+        </div>
+        <div class="footer-links">
+          <p class="footer-link-label">Quick Links</p>
+          <a href="#about" class="footer-link">About</a>
+          <a href="#services" class="footer-link">Services</a>
+          <a href="#moments" class="footer-link">Work</a>
+          <a href="#faq" class="footer-link">FAQ</a>
+        </div>
+        <div>
+          <p class="footer-link-label" style="margin-bottom:16px">Portfolio</p>
+          <!-- ── EDIT: Replace [YOUR INSTAGRAM LINK] and [YOUR_INSTAGRAM_HANDLE] ── -->
+          <a href="[YOUR INSTAGRAM LINK]" target="_blank" rel="noopener" class="footer-ig-btn">
+            <svg style="width:16px;height:16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+            @[YOUR_INSTAGRAM_HANDLE]
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <!-- ── EDIT: [YOUR BRAND NAME] and update year ── -->
+        <p class="footer-copy">© [YEAR] [YOUR BRAND NAME]. All rights reserved. All images © [YOUR NAME].</p>
+        <p class="footer-copy">Built for the pit. Shot in the dark.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =============================================
+       JAVASCRIPT
+       ============================================= -->
+  <script>
+    /* ─── CUSTOM CURSOR ─────────────────────────── */
+    const dot  = document.getElementById('cursor-dot');
+    const ring = document.getElementById('cursor-ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      dot.style.left  = mx + 'px';
+      dot.style.top   = my + 'px';
+    });
+
+    (function animateRing() {
+      rx += (mx - rx) * 0.1;
+      ry += (my - ry) * 0.1;
+      ring.style.left = rx + 'px';
+      ring.style.top  = ry + 'px';
+      requestAnimationFrame(animateRing);
+    })();
+
+    document.querySelectorAll('a, button, .faq-question, .service-card, .moment-img').forEach(el => {
+      el.addEventListener('mouseenter', () => ring.classList.add('hovered'));
+      el.addEventListener('mouseleave', () => ring.classList.remove('hovered'));
+    });
+
+    /* ─── NAV SCROLL ────────────────────────────── */
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    /* ─── PROGRESS BAR ──────────────────────────── */
+    const bar = document.getElementById('progress-bar');
+    window.addEventListener('scroll', () => {
+      const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+      bar.style.width = Math.min(pct, 100) + '%';
+    }, { passive: true });
+
+    /* ─── FLOATING CTA ──────────────────────────── */
+    const floatCta = document.getElementById('floating-cta');
+    window.addEventListener('scroll', () => {
+      floatCta.classList.toggle('visible', window.scrollY > window.innerHeight * 0.6);
+    }, { passive: true });
+
+    /* ─── SCROLL REVEAL (Intersection Observer) ─── */
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer  = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => observer.observe(el));
+
+    /* ─── HERO BG LOAD ANIMATION ────────────────── */
+    window.addEventListener('load', () => {
+      document.getElementById('hero-bg').classList.add('loaded');
+    });
+
+    /* ─── FAQ ACCORDION ─────────────────────────── */
+    document.querySelectorAll('.faq-item').forEach(item => {
+      const btn    = item.querySelector('.faq-question');
+      const answer = item.querySelector('.faq-answer');
+      btn.addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+        // Close all
+        document.querySelectorAll('.faq-item.open').forEach(i => {
+          i.classList.remove('open');
+          i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+        });
+        // Toggle clicked
+        if (!isOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    /* ─── PARALLAX HERO BACKGROUND ──────────────── */
+    const heroBg = document.getElementById('hero-bg');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y < window.innerHeight * 1.2) {
+        heroBg.style.transform = `translateY(${y * 0.35}px)`;
+      }
+    }, { passive: true });
+
+    /* ─── EMAIL CAPTURE (Placeholder) ───────────── */
+    document.querySelector('.email-submit')?.addEventListener('click', () => {
+      const input = document.querySelector('.email-input');
+      const val   = input.value.trim();
+      if (val && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+        // ── EDIT: Replace with your actual email service API call ──
+        alert('Thanks! You\'re on the list. [Connect to your email service here]');
+        input.value = '';
+      } else {
+        input.style.borderColor = 'var(--red)';
+        setTimeout(() => { input.style.borderColor = ''; }, 2000);
+      }
+    });
+
+    /* ─── HIDE CURSOR ON MOBILE ─────────────────── */
+    if ('ontouchstart' in window) {
+      dot.style.display  = 'none';
+      ring.style.display = 'none';
+      document.body.style.cursor = 'auto';
+    }
+  </script>
+
+</body>
+</html>
